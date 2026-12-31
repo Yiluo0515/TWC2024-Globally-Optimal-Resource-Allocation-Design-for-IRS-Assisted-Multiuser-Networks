@@ -47,22 +47,6 @@ print(status, len(history), upper, 1 - lower / upper)
 
 Here `F` has shape (N, 6) and `U` has shape (4, N) with conjugate user channels already stored as rows. The solver returns signs in input order. In CSV files, 0 encodes +1 and 1 encodes −1. Powers are in watts.
 
-## Reference results
-
-The same 100 structured and perturbed 32-element channels were used for each policy. One outer iteration equals one complete beamforming solve. Timings include initialization and the master search.
-
-| Interference updates | Mean GBD rounds | Max rounds | Mean master nodes | Mean time |
-|---|---:|---:|---:|---:|
-| 2 per node | 1.18 | 3 | 154.9 | 7.21 ms |
-| 5 per node | 1.10 | 2 | 148.5 | 8.47 ms |
-| **Adaptive (default)** | **1.10** | **2** | **154.9** | **7.20 ms** |
-
-The adaptive policy closed 90 cases in one round and 10 in two. All 100 matched the independent [benchmark](reference/cert32.csv). The 40 unperturbed cases have analytically known optimal signs. These iteration counts depend on channel structure, initialization and bound quality. Timings are machine-specific.
-
-**Limits.** Three additional unstructured Rician cases reached the node budget during the first master solve. Their gaps were 91–97%. Only `closed` indicates a numerical certificate at the requested tolerance. Both `node_limit` and `round_limit` return a feasible incumbent with an unresolved gap.
-
-[Per-instance results](reference/gbd.csv) · [Iteration history](reference/gbd_trace.csv) · [Channel construction](docs/report32.md)
-
 ## Reproduce the experiments
 
 | Command | Purpose |
