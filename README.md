@@ -55,9 +55,6 @@ Here `F` has shape (N, 6) and `U` has shape (4, N) with conjugate user channels 
 | `python run.py finite` | [8- and 16-element GBD](docs/ideal_notes.md) with an enumerated master |
 | `python run.py screen` | Measure the cost of interference-aware screening |
 | `python run.py four` | [4-element model](docs/model.md), SOCP checks and [LP/MILP comparison](docs/comparison.md) |
-| `python run.py structured` | Independent 32-element tree-search benchmark |
-| `python run.py stress` | Benchmark on unstructured Rician channels |
-| `python run.py diagnostic` | [Original paper's SDP diagnostic](docs/algorithm1_notes.md), which may issue solver warnings |
 | `python run.py all` | Run all suites except the SDP diagnostic |
 
 ## Development
