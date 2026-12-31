@@ -56,7 +56,3 @@ Here `F` has shape (N, 6) and `U` has shape (4, N) with conjugate user channels 
 | `python run.py screen` | Measure the cost of interference-aware screening |
 | `python run.py four` | [4-element model](docs/model.md), SOCP checks and [LP/MILP comparison](docs/comparison.md) |
 | `python run.py all` | Run all suites except the SDP diagnostic |
-
-## Development
-
-The [test suite](tests/test_solvers.py) checks beamforming against an independent SOCP, sign symmetry, lower-bound monotonicity, GBD, known solutions and budget handling. [GitHub Actions](.github/workflows/tests.yml) runs the tests and the main experiment on pushes and pull requests. When reporting results, include the revision, experiment command, channel family, solver budgets and termination status.
